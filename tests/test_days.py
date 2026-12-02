@@ -18,22 +18,22 @@ class Case(NamedTuple):
 
     day: int
     path: str
-    p1: str | None
-    p2: str | None
+    p1: int | str | None
+    p2: int | str | None
 
 
 CASES = [
-    Case(1, "day01/input_example01.txt", p1="186276", p2="193050"),
-    Case(1, "day01/input.txt", p1="134626765", p2="220355787"),
-    Case(2, "day02/input_example01.txt", p1="16", p2="25"),
-    Case(2, "day02/input_example02.txt", p1="11", p2="31"),
-    Case(2, "day02/input_example03.txt", p1="30", p2="31"),
-    Case(2, "day02/input_example04.txt", p1="35", p2="35"),
-    Case(2, "day02/input_example05.txt", p1="16", p2="32"),
-    Case(2, "day02/input_example06.txt", p1="21", p2="33"),
-    Case(2, "day02/input_example07.txt", p1="37", p2="55"),
-    Case(2, "day02/input_example08.txt", p1="23", p2="103"),
-    Case(2, "day02/input.txt", p1="3963", p2="6427"),
+    Case(1, "day01/input_example01.txt", p1=186276, p2=193050),
+    Case(1, "day01/input.txt", p1=134626765, p2=220355787),
+    Case(2, "day02/input_example01.txt", p1=16, p2=25),
+    Case(2, "day02/input_example02.txt", p1=11, p2=31),
+    Case(2, "day02/input_example03.txt", p1=30, p2=31),
+    Case(2, "day02/input_example04.txt", p1=35, p2=35),
+    Case(2, "day02/input_example05.txt", p1=16, p2=32),
+    Case(2, "day02/input_example06.txt", p1=21, p2=33),
+    Case(2, "day02/input_example07.txt", p1=37, p2=55),
+    Case(2, "day02/input_example08.txt", p1=23, p2=103),
+    Case(2, "day02/input.txt", p1=3963, p2=6427),
 ]
 
 
@@ -50,5 +50,8 @@ def test_solve(case: Case, part: int) -> None:
 
     module = importlib.import_module(f"day{case.day:02d}.solve")
     solve = getattr(module, f"solve_p{part}")
+    got = solve(path.read_text().splitlines())
 
-    assert solve(path.read_text().splitlines()) == expected
+    # int and str never compare equal, but say so plainly instead of "16 != '16'".
+    assert type(got) is type(expected), f"expected {type(expected).__name__}, got {got!r}"
+    assert got == expected
