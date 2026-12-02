@@ -24,6 +24,16 @@ class Case(NamedTuple):
 CASES = [
     Case(1, "day01/input_example01.txt", p1="186276", p2="193050"),
     Case(1, "day01/input.txt", p1="134626765", p2="220355787"),
+
+    Case(2, "day02/input_example01.txt", p1="16", p2="25"),
+    Case(2, "day02/input_example02.txt", p1="11", p2="31"),
+    Case(2, "day02/input_example03.txt", p1="30", p2="31"),
+    Case(2, "day02/input_example04.txt", p1="35", p2="35"),
+    Case(2, "day02/input_example05.txt", p1="16", p2="32"),
+    Case(2, "day02/input_example06.txt", p1="21", p2="33"),
+    Case(2, "day02/input_example07.txt", p1="37", p2="55"),
+    Case(2, "day02/input_example08.txt", p1="23", p2="103"),
+    Case(2, "day02/input.txt", p1="3963", p2="6427"),
 ]
 
 
