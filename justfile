@@ -41,3 +41,17 @@ run day file="":
         uv run python "$dir/solve.py" < "$f"
         echo
     done
+
+# Lint everything (just lint), or let ruff fix what it can (just lint --fix)
+lint *args:
+    uv run ruff check {{args}}
+
+# Reformat every file (just fmt), or only report what would change (just fmt --diff)
+fmt *args:
+    uv run ruff format {{args}}
+
+# What CI would run: tests, lint and formatting, without changing anything
+check:
+    uv run pytest -q
+    uv run ruff check
+    uv run ruff format --check

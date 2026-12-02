@@ -9,8 +9,35 @@ dependencies = []
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.ruff]
+# Keep ruff's view of the project the same as pytest's (see pythonpath above), so the
+# day* packages are sorted as first-party imports.
+src = ["."]
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "F",    # pyflakes: real errors -- undefined names, unused imports and variables
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "I",    # isort: import order
+    "N",    # pep8-naming
+    "UP",   # pyupgrade: modern syntax for the target python
+    "B",    # bugbear: likely bugs and footguns
+    "C4",   # comprehensions
+    "SIM",  # simplify: redundant branches, conditions, context managers
+    "RET",  # flake8-return: dead returns, needless else after return
+    "PTH",  # prefer pathlib over os.path
+    "RUF",  # ruff's own checks
+]
+
+[tool.ruff.lint.isort]
+# Keep `import x` and `from x import y` as two blocks.
+lines-between-types = 1
