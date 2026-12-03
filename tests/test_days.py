@@ -1,14 +1,17 @@
 """Table tests for all days.
 
-New day = one line in CASES.
+New day = one line in CASES. Each test case runs every implementation of each part, so a
+second solve_pN_<variant> in a day is checked against the same expected answers.
 """
 
-import importlib
+import contextlib
 
 from pathlib import Path
 from typing import NamedTuple
 
 import pytest
+
+import aoc
 
 ROOT = Path(__file__).parent.parent
 
@@ -54,20 +57,39 @@ CASES = [
 ]
 
 
-@pytest.mark.parametrize("part", [1, 2], ids=lambda part: f"p{part}")
-@pytest.mark.parametrize("case", CASES, ids=lambda case: f"day{case.day:02d}-{Path(case.path).stem}")
-def test_solve(case: Case, part: int) -> None:
-    expected = getattr(case, f"p{part}")
+def _id(test_case: Case, part: int, variant: str) -> str:
+    name = f"day{test_case.day:02d}-{Path(test_case.path).stem}-p{part}"
+    return f"{name}-{variant}" if variant else name
+
+
+def _params() -> list[pytest.ParameterSet]:
+    """Expand CASES over both parts and over each part's implementations."""
+    params = []
+    for test_case in CASES:
+        for part in (1, 2):
+            variants = [""]
+            if getattr(test_case, f"p{part}") is not None:
+                # Discovery needs the day imported, which happens at collection time.
+                # A day that isn't written yet stays one param, for the test body to report.
+                with contextlib.suppress(ModuleNotFoundError):
+                    variants = list(aoc.solvers(test_case.day, part)) or [""]
+            params += [pytest.param(test_case, part, v, id=_id(test_case, part, v)) for v in variants]
+    return params
+
+
+@pytest.mark.parametrize(("test_case", "part", "variant"), _params())
+def test_solve(test_case: Case, part: int, variant: str) -> None:
+    expected = getattr(test_case, f"p{part}")
     if expected is None:
         pytest.skip("not solved yet")
 
-    path = ROOT / case.path
+    path = ROOT / test_case.path
     if not path.exists():
-        pytest.skip(f"no such file {case.path}")
+        pytest.skip(f"no such file {test_case.path}")
 
-    module = importlib.import_module(f"day{case.day:02d}.solve")
-    solve = getattr(module, f"solve_p{part}")
-    got = solve(path.read_text().splitlines())
+    impls = aoc.solvers(test_case.day, part)
+    assert variant in impls, f"no solve_p{part} in day{test_case.day:02d}/solve.py"
+    got = impls[variant](path.read_text().splitlines())
 
     # int and str never compare equal, but say so plainly instead of "16 != '16'".
     assert type(got) is type(expected), f"expected {type(expected).__name__}, got {got!r}"

@@ -38,7 +38,7 @@ run day file="":
     for f in "${files[@]}"; do
         [ -f "$f" ] || { echo "no $f" >&2; exit 1; }
         echo "== $(basename "$f") =="
-        uv run python "$dir/solve.py" < "$f"
+        uv run python aoc.py '{{day}}' < "$f"
         echo
     done
 

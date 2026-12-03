@@ -1,6 +1,5 @@
 import collections
 import itertools
-import sys
 
 from collections.abc import Sequence
 
@@ -35,13 +34,3 @@ def solve_p2(lines: Sequence[str]) -> int | str:
             prev_c = c
 
     return distance
-
-
-def main(lines: Sequence[str]) -> int:
-    print("Part 1:", solve_p1(lines))
-    print("Part 2:", solve_p2(lines))
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main(sys.stdin.read().splitlines()))
