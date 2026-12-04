@@ -1,27 +1,22 @@
 from collections.abc import Sequence
 
 
-def is_cycle(barcode: str, cycle: int) -> bool:
-    prefix = list(barcode[:cycle])
-
-    def matches(chunk: str) -> bool:
-        for i, ch in enumerate(chunk):
-            if ch == "?":
+def has_period(barcode: str, period: int) -> bool:
+    for offset in range(period):
+        known = None
+        for char in barcode[offset::period]:
+            if char == "?":
                 continue
-            if prefix[i] == "?":
-                prefix[i] = ch
-                continue
-            if prefix[i] != ch:
+            if known is None:
+                known = char
+            elif known != char:
                 return False
-        return True
-
-    chunks = -(len(barcode) // -cycle)  # ceil division
-    return all(matches(barcode[i * cycle : (i + 1) * cycle]) for i in range(1, chunks))
+    return True
 
 
 def min_cycle(barcode: str) -> int:
     for cycle in range(1, len(barcode)):
-        if is_cycle(barcode, cycle):
+        if has_period(barcode, cycle):
             return cycle
     return len(barcode)
 
