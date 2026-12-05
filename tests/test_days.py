@@ -57,6 +57,8 @@ CASES = [
     Case(4, "day04/input_example01.txt", p1=16, p2=29),
     Case(4, "day04/input_example02.txt", p1=31, p2=16),
     Case(4, "day04/input.txt", p1=8101, p2=1628),
+    Case(5, "day05/input_example01.txt", p1=4268, p2=35332647),
+    Case(5, "day05/input.txt", p1=21037, p2=40146633),
 ]
 
 

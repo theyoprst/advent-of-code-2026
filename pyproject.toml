@@ -24,6 +24,7 @@ line-length = 120
 
 [tool.ruff.lint]
 select = [
+    "A",    # flake8-builtins
     "F",    # pyflakes: real errors -- undefined names, unused imports and variables
     "E",    # pycodestyle errors
     "W",    # pycodestyle warnings
