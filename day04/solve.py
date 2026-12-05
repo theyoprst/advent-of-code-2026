@@ -1,6 +1,3 @@
-from collections.abc import Sequence
-
-
 def has_period(barcode: str, period: int) -> bool:
     for offset in range(period):
         known = None
@@ -21,9 +18,9 @@ def min_cycle(barcode: str) -> int:
     return len(barcode)
 
 
-def solve_p1(lines: Sequence[str]) -> int | str:
+def solve_p1(lines: list[str]) -> int | str:
     return sum(min_cycle(line) for line in lines)
 
 
-def solve_p2(lines: Sequence[str]) -> int | str:
+def solve_p2(lines: list[str]) -> int | str:
     return min_cycle("".join(lines))

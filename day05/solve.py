@@ -1,4 +1,3 @@
-from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import assert_never
 
@@ -83,7 +82,7 @@ def press(button: Button, val: int) -> int:
     return next_val if next_val <= MAX_VALUE else val
 
 
-def solve_p1(lines: Sequence[str]) -> int | str:
+def solve_p1(lines: list[str]) -> int | str:
     (buttons_line,) = lines
     buttons = parse_buttons(buttons_line)
     seen, frontier = {0}, {0}
@@ -93,7 +92,7 @@ def solve_p1(lines: Sequence[str]) -> int | str:
     return sum(seen)
 
 
-def solve_p2(lines: Sequence[str]) -> int | str:
+def solve_p2(lines: list[str]) -> int | str:
     (buttons_line,) = lines
     buttons = parse_buttons(buttons_line)
     seen, frontier = {0}, {0}

@@ -1,20 +1,20 @@
 import itertools
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
 
 
-def _hash_checker(lines: Sequence[str]) -> Callable[[int, int], bool]:
+def _hash_checker(lines: list[str]) -> Callable[[int, int], bool]:
     def is_hash(row: int, col: int) -> bool:
         return 0 <= row < len(lines) and 0 <= col < len(lines[row]) and lines[row][col] == "#"
 
     return is_hash
 
 
-def _hashes(lines: Sequence[str]) -> list[tuple[int, int]]:
+def _hashes(lines: list[str]) -> list[tuple[int, int]]:
     return [(row, col) for row, line in enumerate(lines) for col, char in enumerate(line) if char == "#"]
 
 
-def solve_p1(lines: Sequence[str]) -> int | str:
+def solve_p1(lines: list[str]) -> int | str:
     is_hash = _hash_checker(lines)
 
     n_squares = 0
@@ -31,7 +31,7 @@ def solve_p1(lines: Sequence[str]) -> int | str:
     return n_squares
 
 
-def solve_p2(lines: Sequence[str]) -> int | str:
+def solve_p2(lines: list[str]) -> int | str:
     """Count every square by treating each pair of points as one of its sides."""
     is_hash = _hash_checker(lines)
 
@@ -48,7 +48,7 @@ def solve_p2(lines: Sequence[str]) -> int | str:
     return n_squares // 4
 
 
-def solve_p2_diagonal(lines: Sequence[str]) -> int | str:
+def solve_p2_diagonal(lines: list[str]) -> int | str:
     """Same count, but each pair of points is taken as a diagonal instead of a side."""
     is_hash = _hash_checker(lines)
 

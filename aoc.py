@@ -14,11 +14,11 @@ The runner and the tests find them all by name, so a module-level helper must NO
 import importlib
 import sys
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
 from types import ModuleType
 
 # A part's answer is usually a number, but some days ask for a string.
-Solver = Callable[[Sequence[str]], int | str]
+Solver = Callable[[list[str]], int | str]
 
 
 def load_day(day: int) -> ModuleType:
@@ -38,7 +38,7 @@ def solvers(day: int, part: int) -> dict[str, Solver]:
     return dict(sorted(found.items()))
 
 
-def main(argv: Sequence[str]) -> int:
+def main(argv: list[str]) -> int:
     if len(argv) != 1 or not argv[0].isdigit():
         print("usage: python aoc.py <day> < input.txt", file=sys.stderr)
         return 2

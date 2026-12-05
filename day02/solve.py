@@ -1,8 +1,6 @@
 import collections
 import itertools
 
-from collections.abc import Sequence
-
 RING = "roygbv"
 START = RING[0]
 INDEX = {c: i for i, c in enumerate(RING)}
@@ -15,12 +13,12 @@ def steps(src: str, dst: str) -> int:
     return diff if diff > 0 else len(RING) + diff
 
 
-def solve_p1(lines: Sequence[str]) -> int | str:
+def solve_p1(lines: list[str]) -> int | str:
     (program,) = lines
     return sum(steps(a, b) for a, b in itertools.pairwise(START + program))
 
 
-def solve_p2(lines: Sequence[str]) -> int | str:
+def solve_p2(lines: list[str]) -> int | str:
     """Longest distance the instructions can cover when run in any order."""
     (program,) = lines
     counter = collections.Counter(program)
