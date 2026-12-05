@@ -69,7 +69,7 @@ def _id(test_case: Case, part: int, variant: str) -> str:
 
 def _params() -> list[pytest.ParameterSet]:
     """Expand CASES over both parts and over each part's implementations."""
-    params = []
+    params: list[pytest.ParameterSet] = []
     for test_case in CASES:
         for part in (1, 2):
             variants = [""]

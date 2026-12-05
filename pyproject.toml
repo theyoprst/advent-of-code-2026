@@ -10,6 +10,7 @@ dependencies = []
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+    "ty>=1.2.0",
 ]
 
 [tool.pytest.ini_options]
@@ -42,3 +43,18 @@ select = [
 [tool.ruff.lint.isort]
 # Keep `import x` and `from x import y` as two blocks.
 lines-between-types = 1
+[tool.ty.rules]
+# Rules ty ships switched off. These are the ones worth having here -- the rest are
+# about naming conventions and ignore-comment hygiene we don't need.
+# A name that may not be bound on every path -- the `match` footgun that otherwise
+# only shows up at runtime as UnboundLocalError.
+possibly-unresolved-reference = "error"
+# Literal `x // 0`.
+division-by-zero = "error"
+# A bare generic (`list` instead of `list[int]`), which silently specializes to Unknown.
+missing-type-argument = "error"
+# Stricter versions of checks that are already on by default.
+possibly-missing-attribute = "error"
+unsound-assignment = "error"
+unsound-return = "error"
+

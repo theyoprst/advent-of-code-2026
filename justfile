@@ -50,8 +50,13 @@ lint *args:
 fmt *args:
     uv run ruff format {{args}}
 
-# What CI would run: tests, lint and formatting, without changing anything
+# Type-check everything (just types), or one path (just types day05)
+types *args:
+    uv run ty check {{args}}
+
+# What CI would run: tests, lint, types and formatting, without changing anything
 check:
     uv run pytest -q
     uv run ruff check
+    uv run ty check
     uv run ruff format --check
