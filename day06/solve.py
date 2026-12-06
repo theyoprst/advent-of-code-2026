@@ -1,9 +1,12 @@
 import collections
+import itertools
 import math
 
 from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Self
+
+import numpy as np
 
 
 @dataclass(frozen=True)
@@ -72,18 +75,10 @@ def solve_p2(lines: list[str]) -> int | str:
     size = len(grid)
 
     if size == 3:
-        targets = {
-            1: Pos(11, 20),
-            2: Pos(10, 22),
-            3: Pos(12, 20),
-        }
+        targets = {1: Pos(11, 20), 2: Pos(10, 22), 3: Pos(12, 20)}
         want = 7
     else:
-        targets = {
-            1: Pos(47, 30),
-            2: Pos(29, 59),
-            3: Pos(56, 35),
-        }
+        targets = {1: Pos(47, 30), 2: Pos(29, 59), 3: Pos(56, 35)}
         want = 2026
 
     def orientations() -> Iterator[dict[int, Pos]]:
@@ -105,5 +100,38 @@ def solve_p2(lines: list[str]) -> int | str:
             (shift,) = shifts
             ans = positions[want] + shift
             return f"{ans.row},{ans.col}"
+
+    raise AssertionError("Unreachable")
+
+
+def solve_p2_numpy(lines: list[str]) -> int | str:
+    grid = np.array(build_grid(lines))
+    if grid.shape == (3, 3):
+        targets = {1: (11, 20), 2: (10, 22), 3: (12, 20)}
+        want = 7
+    else:
+        targets = {1: (47, 30), 2: (29, 59), 3: (56, 35)}
+        want = 2026
+
+    def pos(val: int) -> np.ndarray:
+        (p,) = np.argwhere(grid == val)
+        return p
+
+    src = np.array([pos(key) for key in targets])
+    dst = np.array(list(targets.values()))
+    want_pos = pos(want)
+
+    def orientations() -> Iterator[np.ndarray]:
+        identity = np.identity(2, dtype=int)
+        swap = np.array([[0, 1], [1, 0]])
+        for perm in (identity, swap):
+            for signs in itertools.product((1, -1), repeat=2):
+                yield np.diag(signs) @ perm
+
+    for m in orientations():
+        shifts = dst - src @ m
+        if (shifts == shifts[0]).all():
+            (row, col) = want_pos @ m + shifts[0]
+            return f"{row},{col}"
 
     raise AssertionError("Unreachable")
