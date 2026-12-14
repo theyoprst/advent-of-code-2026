@@ -65,6 +65,8 @@ CASES = [
     Case(10, "day10/input.txt", p1=37190016000, p2=695520000),
     Case(11, "day11/input_example01.txt", p1=3545, p2=40),
     Case(11, "day11/input.txt", p1=38347073, p2=144549295777798),
+    Case(12, "day12/input_example01.txt", p1=19472200, p2=None),
+    Case(12, "day12/input.txt", p1=955035694227354, p2=None),
 ]
 
 
